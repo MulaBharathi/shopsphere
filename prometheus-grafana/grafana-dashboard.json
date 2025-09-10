@@ -1,0 +1,92 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "ShopSphere - Microservices Monitoring",
+    "tags": ["shopsphere", "ecommerce", "prometheus"],
+    "timezone": "browser",
+    "schemaVersion": 36,
+    "version": 1,
+    "refresh": "10s",
+    "panels": [
+      {
+        "type": "graph",
+        "title": "User Service Requests",
+        "targets": [
+          {
+            "expr": "user_service_requests_total",
+            "legendFormat": "User Service Requests",
+            "refId": "A"
+          }
+        ],
+        "datasource": "Prometheus",
+        "id": 1
+      },
+      {
+        "type": "graph",
+        "title": "Product Service Requests",
+        "targets": [
+          {
+            "expr": "product_service_requests_total",
+            "legendFormat": "Product Service Requests",
+            "refId": "B"
+          }
+        ],
+        "datasource": "Prometheus",
+        "id": 2
+      },
+      {
+        "type": "graph",
+        "title": "Order Service Requests",
+        "targets": [
+          {
+            "expr": "order_service_requests_total",
+            "legendFormat": "Order Service Requests",
+            "refId": "C"
+          }
+        ],
+        "datasource": "Prometheus",
+        "id": 3
+      },
+      {
+        "type": "stat",
+        "title": "Total Requests (All Services)",
+        "targets": [
+          {
+            "expr": "user_service_requests_total + product_service_requests_total + order_service_requests_total",
+            "refId": "D"
+          }
+        ],
+        "datasource": "Prometheus",
+        "id": 4
+      },
+      {
+        "type": "graph",
+        "title": "CPU Usage by Pod",
+        "targets": [
+          {
+            "expr": "rate(container_cpu_usage_seconds_total{image!=\"\"}[2m])",
+            "legendFormat": "{{pod}}",
+            "refId": "E"
+          }
+        ],
+        "datasource": "Prometheus",
+        "id": 5
+      },
+      {
+        "type": "graph",
+        "title": "Memory Usage by Pod",
+        "targets": [
+          {
+            "expr": "container_memory_usage_bytes{image!=\"\"}",
+            "legendFormat": "{{pod}}",
+            "refId": "F"
+          }
+        ],
+        "datasource": "Prometheus",
+        "id": 6
+      }
+    ]
+  },
+  "overwrite": true
+}
+

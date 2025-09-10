@@ -1,0 +1,30 @@
+pipeline {
+    agent any
+    stages {
+        stage('Build Docker Images') {
+            steps {
+                sh 'docker build -t bharu2703/user-service:latest ./user-service'
+                sh 'docker build -t bharu2703/product-service:latest ./product-service'
+                sh 'docker build -t bharu2703/order-service:latest ./order-service'
+            }
+        }
+        stage('Push Docker Images') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'USER', passwordVariable: 'PASS')]) {
+                    sh 'docker login -u $USER -p $PASS'
+                    sh 'docker push bharu2703/user-service:latest'
+                    sh 'docker push bharu2703/product-service:latest'
+                    sh 'docker push bharu2703/order-service:latest'
+                }
+            }
+        }
+        stage('Deploy to Kubernetes') {
+            steps {
+                sh 'kubectl apply -f user-service/k8s/'
+                sh 'kubectl apply -f product-service/k8s/'
+                sh 'kubectl apply -f order-service/k8s/'
+            }
+        }
+    }
+}
+
